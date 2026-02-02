@@ -1,0 +1,171 @@
+PROJECT FEATURES
+
+Real-time hand gesture recognition
+
+Two patient support at the same time
+
+One person is counted as one patient (two hands ignored)
+
+If one hand is present:
+
+Left side of screen -> Patient 1
+
+Right side of screen -> Patient 2
+
+If two people are present:
+
+Left person -> Patient 1
+
+Right person -> Patient 2
+
+Third person is ignored
+
+Alerts are sent every 30 seconds for both patients
+
+Backend runs TWO processes simultaneously
+
+Works with laptop webcam or mobile camera
+
+Frontend and backend are separate
+
+REQUIREMENTS
+
+Python 3.9 or higher
+
+Node.js
+
+MySQL
+
+Webcam or mobile phone camera
+
+Twilio account for SMS alerts
+
+BACKEND SETUP
+
+Open terminal and go to backend folder
+
+cd backend
+
+Create virtual environment
+
+python -m venv .venv
+
+Activate virtual environment
+
+Windows:
+.venv\Scripts\activate
+
+Linux / Mac:
+source .venv/bin/activate
+
+Install backend dependencies
+
+pip install -r requirements.txt
+
+ENVIRONMENT VARIABLES SETUP
+
+Create a file named .env inside backend folder
+
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=signspeak
+
+TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=xxxxxxxxxxxxxxxx
+TWILIO_FROM_NUMBER=+1XXXXXXXXXX
+
+BACKEND_URL=http://localhost:5000/detect_alert
+
+Do NOT upload .env to GitHub
+
+RUN BACKEND (IMPORTANT)
+
+The backend requires TWO terminals.
+
+Terminal 1 – Start Flask backend server
+
+cd backend
+.venv\Scripts\activate
+python app.py
+
+This starts the backend API at
+
+http://localhost:5000
+
+Terminal 2 – Start Gesture Detection
+
+cd backend
+.venv\Scripts\activate
+python detect.py
+
+This starts camera-based gesture detection
+Press ESC to stop detection
+
+FRONTEND SETUP
+
+Open a new terminal and go to frontend folder
+
+cd frontend
+
+Install frontend dependencies
+
+npm install
+
+Start frontend
+
+npm run dev
+
+Frontend URL will be shown in terminal
+(usually http://localhost:5173
+)
+
+MOBILE CAMERA USAGE (OPTIONAL)
+
+Option 1: DroidCam or Iriun Webcam
+
+Install the app on mobile and laptop
+
+Start the app
+
+If camera does not open, change camera index in detect.py
+
+cap = cv2.VideoCapture(1)
+
+ALERT LOGIC
+
+Alert interval is 30 seconds (global)
+
+Every 30 seconds:
+
+Patient 1 gets alert if gesture is not NONE
+
+Patient 2 gets alert if gesture is not NONE
+
+Both patients can receive alerts at the same time
+
+PATIENT ASSIGNMENT LOGIC
+
+One hand detected:
+
+Left side -> Patient 1
+
+Right side -> Patient 2
+
+Two people detected:
+
+Leftmost -> Patient 1
+
+Rightmost -> Patient 2
+
+Two hands of same person -> treated as one
+
+More than two people -> ignored
+
+STOPPING THE PROJECT
+
+Press CTRL + C in app.py terminal
+
+Press ESC in detect.py camera window
+
+Press CTRL + C in frontend terminal
